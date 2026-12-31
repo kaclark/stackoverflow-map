@@ -1,0 +1,11 @@
+*.zim
+*.zim??
+*.o
+*.wasm
+
+.env
+.env.*
+__pycache__/
+.ruff_cache/
+.github-app.env
+.atlas/

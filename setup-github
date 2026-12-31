@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""One-time GitHub App registration for the owner of this deployment."""
+
+import argparse
+import base64
+import getpass
+import html
+import json
+import os
+import re
+import secrets
+import subprocess
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parent
+ENV = ROOT / ".env"
+SITE = "https://stackoverflow.piprocess.org"
+HOST = "127.0.0.1:6678"
+LOCAL = "http://" + HOST
+CALLBACK = SITE + "/github/callback"
+
+
+def manifest():
+    return {
+        "name": "PiProcess Archive Reader",
+        "url": SITE,
+        "description": "Read selected repository files to match Stack Overflow discussions.",
+        "redirect_url": LOCAL + "/complete",
+        "callback_urls": [CALLBACK],
+        # GitHub requires the nested URL even when delivery is disabled.
+        "hook_attributes": {"url": SITE + "/github/webhook", "active": False},
+        "public": True,
+        "default_permissions": {"contents": "read"},
+        "default_events": [],
+        "request_oauth_on_install": False,
+    }
+
+
+def activate(data):
+    values = {
+        "GITHUB_APP_SLUG": data["slug"],
+        "GITHUB_CLIENT_ID": data["client_id"],
+        "GITHUB_CLIENT_SECRET": data["client_secret"],
+    }
+    if not all(re.fullmatch("[a-zA-Z0-9._-]{1,200}", value) for value in values.values()):
+        raise ValueError("Unexpected credential format.")
+    values["READER_ENCRYPTION_KEY"] = base64.urlsafe_b64encode(secrets.token_bytes(32)).decode()
+    with os.fdopen(os.open(ENV, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as f:
+        for name, value in values.items():
+            f.write(f"{name}={value}\n")
+    subprocess.run(["docker", "compose", "up", "-d", "--no-deps", "--wait", "mcp"], cwd=ROOT, check=True)
+
+
+def exchange(code):
+    if not re.fullmatch("[a-zA-Z0-9_-]{1,200}", code):
+        raise ValueError("Invalid code")
+    req = Request(
+        f"https://api.github.com/app-manifests/{code}/conversions",
+        method="POST",
+        headers={"Accept": "application/vnd.github+json", "User-Agent": "PiProcess-Archive-Setup"},
+    )
+    with urlopen(req, timeout=20) as r:
+        data = json.load(r)
+    # App signing keys and webhook secrets are not needed for user authorization.
+    activate(data)
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass  # No query strings, codes or state in logs.
+
+    def page(self, body, status=200):
+        markup = (
+            "<!doctype html><meta charset=utf-8><title>GitHub setup</title>"
+            "<style>body{font:17px/1.6 system-ui;max-width:38em;margin:9vh auto;padding:20px;color:#222832}"
+            "button{font:inherit;color:white;background:#212936;border:none;border-radius:8px;"
+            "padding:11px 18px;cursor:pointer}code{font-size:14px}</style>"
+            "<h1>Connect GitHub</h1>" + body
+        ).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self' https://github.com",
+        )
+        self.end_headers()
+        self.wfile.write(markup)
+
+    def do_GET(self):
+        url = urlsplit(self.path)
+        if self.headers.get("Host") != HOST:
+            return self.page("Use the local setup link.", 403)
+        if url.path == self.server.start_path:
+            encoded = html.escape(json.dumps(manifest()))
+            return self.page(
+                f'''<p>Create a public GitHub App for <b>stackoverflow.piprocess.org</b>.
+                People will be able to install it on selected repositories. The app requests read-only access to contents and metadata.</p>
+                <p>After GitHub approval, this local helper saves the client credentials and a reader encryption key in a private .env file and restarts the MCP service. Temporary GitHub sessions will end.</p>
+                <form method="post" action="https://github.com/{self.server.target}settings/apps/new?state={self.server.state}">
+                <input type="hidden" name="manifest" value="{encoded}">
+                <button>Continue to GitHub</button></form>'''
+            )
+        params = parse_qs(url.query)
+        if url.path != "/complete" or params.get("state") != [self.server.state] or "code" not in params:
+            return self.page("Invalid or expired setup link.", 403)
+        self.server.finished = True
+        try:
+            exchange(params["code"][0])
+        except Exception:
+            return self.page(
+                "Setup could not finish. Check the local terminal and use the manual setup instructions in README.md.",
+                500,
+            )
+        self.page(
+            f'<p>GitHub sign-in is enabled.</p><a href="{SITE}/github/login">Sign in and choose repositories</a>'
+        )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manual", action="store_true", help="Configure an existing GitHub App")
+    parser.add_argument("--org", help="Register under a GitHub organization")
+    args = parser.parse_args()
+    if ENV.exists():
+        raise SystemExit(
+            "An .env already exists. To preserve existing settings, update its GitHub values manually as described in README.md."
+        )
+    if args.manual:
+        activate(
+            {
+                "slug": input("App URL slug > ").strip(),
+                "client_id": input("Client ID > ").strip(),
+                "client_secret": getpass.getpass("Client secret > ").strip(),
+            }
+        )
+        return
+    if args.org and not re.fullmatch("[a-zA-Z0-9-]+", args.org):
+        raise SystemExit("Invalid organization name.")
+    with HTTPServer(("127.0.0.1", 6678), Handler) as srv:
+        srv.state = secrets.token_urlsafe(32)
+        srv.start_path = "/setup/" + secrets.token_urlsafe(24)
+        srv.target = "organizations/" + args.org + "/" if args.org else ""
+        srv.finished = False
+        print("Open on this machine", LOCAL + srv.start_path, flush=True)
+        while not srv.finished:
+            srv.handle_request()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,3 @@
+[mcp_servers.stackoverflow]
+url = "http://127.0.0.1:6677/mcp"
+tool_timeout_sec = 75

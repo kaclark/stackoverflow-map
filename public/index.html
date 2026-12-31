@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f57822" />
+    <title>Stack Overflow Archive</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/BUILD_ID/style.css" />
+    <script src="/assets/BUILD_ID/canvas.js" defer></script>
+    <script src="/assets/BUILD_ID/host.js" defer></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-atlas" viewBox="0 0 24 24"><circle cx="6" cy="8" r="3"/><circle cx="18" cy="5" r="2"/><circle cx="16" cy="17" r="4"/><path d="m9 7 7-2M8 10l5 5m4-2 1-6"/></symbol>
+      <symbol id="i-codefile" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2h1m8 0v6h5m-9 4-2 2 2 2m4-4 2 2-2 2"/></symbol>
+      <symbol id="i-feed" viewBox="0 0 24 24"><path d="M7 5h13M7 12h13M7 19h9M3 5h.1M3 12h.1M3 19h.1"/></symbol>
+      <symbol id="i-repo" viewBox="0 0 24 24"><path d="M6 8v8M6 16c0-6 12 0 12-8"/><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <path d="M17 17l4 4 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20.8 14.2A9 9 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11 11.1Z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <path
+          d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+        />
+      </symbol>
+      <symbol id="i-topics" viewBox="0 0 24 24">
+        <path
+          d="M14 3H5a3 3 0 0 0-3 3v11l4-3h8a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3ZM8 14v1a3 3 0 0 0 3 3h7l4 3V10a3 3 0 0 0-3-3h-2"
+        />
+      </symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24">
+        <path
+          d="M3 4v7l10 10a1.5 1.5 0 0 0 2 0l6-6a1.5 1.5 0 0 0 0-2L11 3H4z M8 7.8a.5.5 0 1 1-1 0 .5.5 0 1 1 1 0"
+        />
+      </symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24">
+        <path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4-7 4z" />
+      </symbol>
+      <symbol id="i-history" viewBox="0 0 24 24">
+        <path d="M3.5 11a8.6 8.6 0 1 1 1.6 6M3 5v6h5M12 7.5V12l3 2" />
+      </symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24">
+        <path
+          d="M3 6h2.5c6 0 7 12 13 12H21m-3-3 3 3-3 3M3 18h2.5c1.8 0 3.1-1.4 4.4-3.1M14 9c1.5-2 2.6-3 4.5-3H21m-3-3 3 3-3 3"
+        />
+      </symbol>
+      <symbol id="i-filters" viewBox="0 0 24 24">
+        <path
+          d="M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"
+        />
+      </symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m6 6-6-6 6-6" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7.5 12l3 3 6-6" />
+      </symbol>
+      <symbol id="i-db" viewBox="0 0 24 24">
+        <path d="M20 6a8 3 0 1 1-16 0 8 3 0 1 1 16 0ZM4 6v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M12 16v-5h-1M12 7.5v.3" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5.5 15H3V3h12v2.5" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path
+          d="M10 14a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"
+        />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="topbar">
+        <div class="brand">
+          <button data-action="menu" class="icon" aria-label="Toggle sidebar">
+            <svg aria-hidden="true" class=""><use href="#i-menu" /></svg>
+          </button>
+          <a href="#topics" aria-label="Stack Overflow"
+            ><img src="/logo.svg" alt="" /><span>stack<b>overflow</b></span></a
+          >
+        </div>
+        <form id="search" data-action="search" role="search">
+          <svg aria-hidden="true" class=""><use href="#i-search" /></svg
+          ><input
+            id="query"
+            type="search"
+            autocomplete="off"
+            placeholder="Search topics..."
+            aria-label="Search topics"
+            maxlength="125"
+          /><kbd>/</kbd>
+        </form>
+        <div class="tools">
+          <button
+            data-action="theme"
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode"
+            class="icon"
+          >
+            <svg aria-hidden="true" class="moon"><use href="#i-moon" /></svg
+            ><svg aria-hidden="true" class="sun"><use href="#i-sun" /></svg>
+          </button>
+          <a id="accountLink" href="https://stackoverflow.piprocess.org/github/sign-in?connect=1">Sign in</a>
+          <button data-action="profile" id="reader" aria-label="Reader menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" class="robot" aria-hidden="true">
+              <path
+                fill="#663bad"
+                d="M5 3h2v3H5zm12 0h2v3h-2zM7 6h2v2H7zm8 0h2v2h-2zM5 8h14v2h2v2h2v5h-2v-3h-2v4h-3v-2H8v2H5v-4H3v3H1v-5h2v-2h2zM8 18h3v2H8zm5 0h3v2h-3z"
+              />
+              <path fill="white" d="M7 10h3v3H7zm7 0h3v3h-3z" />
+            </svg>
+          </button>
+          <div class="popup hidden" id="profile">
+            <a id="accountMenu" href="https://stackoverflow.piprocess.org/github/sign-in?connect=1">Sign in to the archive</a>
+            <a href="#bookmarks"
+              ><svg aria-hidden="true" class=""><use href="#i-bookmark" /></svg> Bookmarks</a
+            >
+            <a href="#history"
+              ><svg aria-hidden="true" class=""><use href="#i-history" /></svg> History</a
+            >
+            <a href="#atlas" class="atlasNav"><svg aria-hidden="true"><use href="#i-atlas"/></svg> Topic Atlas</a>
+          <a href="#atlas/files"><svg><use href="#i-codefile"/></svg> Files &amp; posts</a>
+          <a href="#feed"><svg aria-hidden="true"><use href="#i-feed"/></svg> Commit feed</a>
+          <a href="#projects"><svg aria-hidden="true"><use href="#i-repo"/></svg> GitHub projects</a>
+            <button data-action="install" id="install" class="hidden">
+              <svg aria-hidden="true" class=""><use href="#i-download" /></svg> Install app
+            </button>
+            <a href="#about"
+              ><svg aria-hidden="true" class=""><use href="#i-info" /></svg> About the archive</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="layout">
+      <button id="scrim" data-action="menu" aria-label="Close sidebar"></button>
+      <aside>
+        <nav>
+          <a href="#topics"
+            ><svg aria-hidden="true" class=""><use href="#i-topics" /></svg> Topics</a
+          >
+          <a href="#tags"
+            ><svg aria-hidden="true" class=""><use href="#i-tag" /></svg> Tags</a
+          >
+          <a href="#bookmarks"
+            ><svg aria-hidden="true" class=""><use href="#i-bookmark" /></svg> Bookmarks</a
+          >
+          <a href="#history"
+            ><svg aria-hidden="true" class=""><use href="#i-history" /></svg> History</a
+          >
+          <a href="#atlas" class="atlasNav"><svg aria-hidden="true"><use href="#i-atlas"/></svg> Topic Atlas</a>
+          <a href="#atlas/files"><svg><use href="#i-codefile"/></svg> Files &amp; posts</a>
+          <a href="#feed"><svg aria-hidden="true"><use href="#i-feed"/></svg> Commit feed</a>
+          <a href="#projects"><svg aria-hidden="true"><use href="#i-repo"/></svg> GitHub projects</a>
+          <div class="rule"></div>
+          <button id="popular" data-action="popular" aria-expanded="true">
+            Popular tags <svg aria-hidden="true" class=""><use href="#i-chevron" /></svg>
+          </button>
+          <div id="shortcuts">
+            <a href="#tag/javascript"><i class="square s0"></i>javascript</a>
+            <a href="#tag/python"><i class="square s1"></i>python</a>
+            <a href="#tag/java"><i class="square s2"></i>java</a>
+            <a href="#tag/c%23"><i class="square s3"></i>c#</a>
+            <a href="#tag/php"><i class="square s4"></i>php</a>
+            <a href="#tag/android"><i class="square s5"></i>android</a>
+            <a href="#tag/html"><i class="square s6"></i>html</a>
+            <a href="#tag/c%2B%2B"><i class="square s7"></i>c++</a>
+            <a href="#tag/css"><i class="square s8"></i>css</a>
+            <a href="#tag/jquery"><i class="square s9"></i>jquery</a>
+            <a href="#tags" class="alltags"
+              >View all tags <svg aria-hidden="true" class=""><use href="#i-right" /></svg
+            ></a>
+          </div>
+          <div class="rule"></div>
+          <a href="#about" class="archive"
+            ><svg aria-hidden="true" class=""><use href="#i-db" /></svg
+            ><span>Local archive<small>July 2026</small></span></a
+          >
+        </nav>
+      </aside>
+      <main>
+        <section id="listing">
+          <div class="heading">
+            <h1 id="heading">All topics</h1>
+            <div class="actions">
+              <button data-action="filters" id="filterButton" class="btn" aria-expanded="false">
+                <svg aria-hidden="true" class=""><use href="#i-filters" /></svg> Filters
+              </button>
+              <a class="btn primary" href="#random" id="random"
+                ><svg aria-hidden="true" class=""><use href="#i-shuffle" /></svg> Random topic</a
+              >
+              <button class="btn hidden" id="clear" data-action="clear">Clear history</button>
+              <div class="popup hidden" id="filters">
+                <strong>Filter loaded topics</strong>
+                <label
+                  >Answer status<select id="status">
+                    <option value="all">Any status</option>
+                    <option value="solved">Accepted answer</option>
+                    <option value="open">No accepted answer</option>
+                    <option value="none">Unanswered</option>
+                  </select></label
+                >
+                <label
+                  >Minimum votes<input type="number" min="0" placeholder="Any" id="minimum"
+                /></label>
+                <div class="actions">
+                  <button class="btn" data-action="reset">Reset</button
+                  ><button class="btn primary" data-action="apply">Apply</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <form id="tagSearch" class="hidden" data-action="find-tag">
+            <input
+              id="tagName"
+              aria-label="Tag name"
+              placeholder="Enter an exact tag name"
+              maxlength="60"
+              required
+            /><button class="btn">Open tag</button>
+          </form>
+          <div class="columns">
+            <span>Topic</span><span></span>
+            <button title="Sort loaded topics by votes" data-action="sort" data-value="votes">
+              Votes<svg aria-hidden="true" class=""><use href="#i-down" /></svg>
+            </button>
+            <button title="Sort loaded topics by answers" data-action="sort" data-value="answers">
+              Answers<svg aria-hidden="true" class=""><use href="#i-down" /></svg>
+            </button>
+            <button title="Sort loaded topics by views" data-action="sort" data-value="views">
+              Views<svg aria-hidden="true" class=""><use href="#i-down" /></svg>
+            </button>
+            <button title="Sort loaded topics by activity" data-action="sort" data-value="activity">
+              Activity<svg aria-hidden="true" class=""><use href="#i-down" /></svg>
+            </button>
+          </div>
+          <div id="rows"></div>
+          <div id="empty" class="hidden"></div>
+          <button class="btn hidden" data-action="more" id="more">
+            Load more <svg aria-hidden="true" class=""><use href="#i-chevron" /></svg>
+          </button>
+        </section>
+        <section id="discussion" class="hidden">
+          <div class="thread-tools">
+            <button data-action="back">
+              <svg aria-hidden="true" class=""><use href="#i-back" /></svg> <span id="backText">Back to topics</span>
+            </button>
+            <button class="btn" data-action="share" aria-label="Copy topic link" title="Copy topic link">
+              <svg aria-hidden="true" class=""><use href="#i-link" /></svg>
+            </button>
+            <button class="btn" id="save" data-action="save">
+              <svg aria-hidden="true" class=""><use href="#i-bookmark" /></svg><span>Bookmark</span>
+            </button>
+          </div>
+          <div id="threadMatch"></div>
+          <div class="reading">
+            <div id="thread"></div>
+            <div id="timeline" class="hidden">
+              <button data-action="start">Question</button>
+              <input
+                type="range"
+                id="progress"
+                min="1"
+                value="1"
+                max="1"
+                data-input="seek"
+                aria-label="Jump to post"
+              />
+              <output for="progress" id="place"></output>
+              <button data-action="end">Last reply</button>
+            </div>
+          </div>
+        </section>
+        <section id="feed" class="hidden"></section>
+        <section id="projects" class="hidden">
+          <a href="#atlas/scan" class="atlasBanner">
+            <div><small>TOPIC ATLAS</small><strong>Map my GitHub scans <svg><use href="#i-right"/></svg></strong>
+            <span>Choose a repository and explore questions matched to your code.</span></div>
+            <img class="preview" src="/atlas.svg" alt="">
+          </a>
+          <div id="projectPanel"></div>
+          <details class="agents"><summary>Connect an AI agent</summary>
+            <p>Add this Streamable HTTP server to your MCP client.</p>
+            <code>https://stackoverflow.piprocess.org/mcp</code>
+            <p>Use <b>analyze_project</b> for a public GitHub repository. To share a signed-in scan, create a report key and configure it as the MCP bearer token. Then ask your agent to call <b>project_report</b> and compare the recommended answers.</p>
+            <p>Keep the key private. It grants access to this report for up to 30 minutes. Sign out or revoke the key to end access early.</p>
+          </details>
+        </section>
+        <section id="about" class="hidden">
+          <h1>About the archive</h1>
+          <p>
+            This is a read-only reader for the July 2026 English edition of Stack Overflow, served
+            locally by Kiwix. The topic lists show the highest-voted questions. Search looks through the
+            full archive. Filters and column sorting apply to the topics you’ve loaded.
+          </p>
+          <h2>Reading offline</h2>
+          <p>
+            Bookmark a topic to keep its text on this device. Recently viewed topics and images may also
+            be available offline. Browser storage limits apply. Bookmarks, history and appearance
+            preferences stay in this browser.
+          </p>
+          <p>
+            Use your browser’s install option to add the reader to your home screen. Installation and
+            offline support require HTTPS or localhost.
+          </p>
+          <h2>Attribution</h2>
+          <p>
+            Questions, answers and comments are by their respective Stack Overflow contributors under
+            <a href="https://stackoverflow.com/help/licensing">CC BY-SA 2.5, 3.0 or 4.0</a>, according to
+            the contribution date. Formatting and navigation have been adapted. Original post links lead
+            to Stack Overflow. Avatars use participants’ initials.
+          </p>
+          <p>
+            Built with <a href="/facil-license.txt">facil.io</a> and
+            <a href="/inter-license.txt">Inter</a>. This independent reader is unaffiliated with Stack
+            Overflow.
+          </p>
+        </section>
+        <div role="status" id="loading"><i></i> <span>Loading topics…</span>
+          <a id="recover" href="/refresh">Get the latest reader</a>
+        </div>
+        <div class="hidden" id="error">
+          <p></p>
+          <button class="btn" data-action="retry">Try again</button>
+        </div>
+      </main>
+    </div>
+    <section class="hidden" id="atlas" aria-label="Topic atlas">
+      <div class="atlasBar">
+        <a class="atlasBrand" href="#topics" title="Back to topics"><img src="/logo.svg" width="28" height="28" alt="Stack Overflow">Topic Atlas</a>
+        <span class="atlasEdition">24,152,540 QUESTIONS</span>
+        <form id="atlasSearch" data-action="atlas-search" role="search">
+          <svg><use href="#i-search"/></svg>
+          <input id="atlasQuery" placeholder="Search questions" aria-label="Search questions on the map" maxlength="140" autocomplete="off" required><kbd>/</kbd>
+        </form>
+        <button id="filesButton" data-action="atlas-files"><svg><use href="#i-codefile"/></svg><span>Files &amp; posts</span></button>
+        <a class="atlasProjects" href="#projects"><svg><use href="#i-repo"/></svg> <span>GitHub projects</span></a>
+        <a class="atlasExit" href="#topics" aria-label="Exit atlas" title="Exit atlas"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></a>
+      </div>
+      <div id="scanTools" class="hidden">
+        <div id="scanScopes" class="hidden" role="group" aria-label="GitHub match source">
+          <button data-action="atlas-scope" data-value="0">All <b id="allCount"></b></button>
+          <button data-action="atlas-scope" data-value="1"><i></i>My commits <b id="mineCount"></b></button>
+          <button data-action="atlas-scope" data-value="2"><i></i>All commits <b id="commitCount"></b></button>
+          <button data-action="atlas-scope" data-value="3"><i></i>Repo scans <b id="reportCount"></b></button>
+        </div>
+        <label for="repoChoice"><svg><use href="#i-repo"/></svg>Repository</label>
+        <select id="repoChoice" aria-label="Filter recommendations by repository" data-input="atlas-repo"></select>
+        <span id="scanStatus" role="status"></span>
+        <button data-action="atlas-refresh" id="reloadMatches" title="Reload completed reports without rescanning your code" aria-label="Reload scan reports">
+          <svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>
+        </button>
+        <div id="matchNav" class="hidden">
+          <button data-action="atlas-prev" aria-label="Previous match"><svg><use href="#i-back"/></svg></button>
+          <span id="matchPlace"></span>
+          <button data-action="atlas-next">Next match <svg><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div class="atlasStage">
+        <section id="fileBrowser" class="hidden" aria-label="Files and matched posts">
+          <div id="fileTree">
+            <div class="fileHeading"><strong>Matched files</strong><span id="fileTotal"></span></div>
+            <input id="findFile" data-input="find-file" type="search" placeholder="Find file or repository" aria-label="Find file or repository" autocomplete="off" maxlength="150">
+            <div id="fileList"></div>
+          </div>
+          <div id="fileReading">
+            <div id="fileIntro">
+              <div id="fileOwner"></div>
+              <h2 id="fileName"></h2>
+              <div class="fileHeading"><span id="fileSummary" role="status"></span><button id="expandFile" data-action="file-map">Show on map ↗</button></div>
+            </div>
+            <div id="filePosts"></div>
+          </div>
+        </section>
+        <div class="mapPane">
+        <div id="chosenFile" class="hidden"><button data-action="atlas-files"><svg><use href="#i-codefile"/></svg><span id="chosenPath"></span></button><button data-action="clear-file">Clear file ×</button></div>
+        <div id="sky">
+          <canvas id="space" aria-label="Topic map. Drag to pan, scroll to zoom or use the arrow and plus and minus keys. Select dots to explore questions." tabindex="0"></canvas>
+          <div class="layers">
+            <button data-action="atlas-all" id="allLayer" class="picked"><svg><use href="#i-atlas"/></svg>Archive</button>
+            <button data-action="atlas-scan" id="scanLayer"><i class="pinIcon"></i>Recommended <b id="matchCount"></b></button>
+          </div>
+          <button id="exitFiles" data-action="clear-file">All matches ↗</button>
+          <button id="luckyMap" data-action="atlas-lucky" title="Explore a random visible question"><svg><use href="#i-shuffle"/></svg> Surprise me</button>
+          <button id="fitMatches" class="hidden" data-action="atlas-fit" aria-label="Fit all matching questions in view"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><circle cx="12" cy="12" r="3"/></svg>Fit matches</button>
+          <div class="hidden" id="scanHint"><i class="pinIcon"></i> Select a pin to see why it matched.</div>
+          <div id="mapControls">
+            <button data-action="atlas-in" aria-label="Zoom in">+</button>
+            <button data-action="atlas-out" aria-label="Zoom out">−</button>
+            <button data-action="atlas-home" aria-label="Fit entire map"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+          </div>
+          <div id="mapNote" role="status">Mapping the archive…</div>
+          <div class="mapLegend">
+            <button data-action="atlas-info" id="infoMap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v1"/></svg>How to read this</button>
+            <span id="zoomLevel"></span><span id="visibleDots"></span>
+          </div>
+          <div class="hidden" id="atlasInfo">
+            <strong>24,152,540 questions · 36,082,049 answers</strong>
+            <p>Each dot opens a question with its answers. Zoom in for more dots. Drag to pan, or click a label to dive into a region.</p>
+            <p>Colors group related words. We used t-SNE on 2,400 terms that occur together in question titles. Each title sits near its strongest term, with a small offset to separate overlapping points.</p>
+            <p>Short distances suggest similar vocabulary. Faraway regions and axes have no precise meaning. “Other” holds titles without a matching term.</p>
+            <p>Choose a recommended question to see the files and lines behind it. Expand <b>In your code</b> to compare every match. File links open the scanned revision on GitHub.</p>
+            <p>Gold marks repository matches, search results or featured questions. Mint marks your commits and violet marks other contributors. Rings can show multiple sources. Numbered pins zoom into overlapping matches. Curves link questions from the same repositories.</p>
+            <p>In GitHub scans, the timeline shows commits with suggestions in chronological order, spaced evenly. Bar height shows the total lines added and deleted in the commit on a logarithmic scale. A white dot marks a commit that matched the selected question. Choose a bar to isolate a change. Source filters count distinct questions, so totals can overlap.</p>
+            <button data-action="atlas-info">Got it</button>
+          </div>
+        </div>
+        <div id="changes" class="hidden">
+          <div class="trailHead">
+            <strong><svg viewBox="0 0 24 24"><path d="M2 12h5m10 0h5"/><circle cx="12" cy="12" r="5"/></svg><span id="changeCount"></span></strong>
+            <span id="changeHint"></span>
+            <button data-action="atlas-clear" id="clearRevision" class="hidden">Clear ×</button>
+            <a href="#feed">Commit feed ↗</a>
+          </div>
+          <div id="track" role="group" aria-label="Commits with recommendations, oldest first"></div>
+          <div class="trailDates"><time id="oldDate"></time><span id="coverage"></span><time id="newDate"></time></div>
+        </div>
+        </div>
+        <section class="atlasRail" aria-label="Explore questions">
+          <div id="scanEmpty" class="hidden">
+            <svg><use href="#i-repo"/></svg>
+            <h2 id="emptyTitle">No reports in this session</h2>
+            <p id="emptyReason"></p>
+            <a href="#projects">Open GitHub projects <svg><use href="#i-right"/></svg></a>
+            <button data-action="atlas-refresh">Check again</button>
+          </div>
+          <div id="atlasCard">
+            <div id="questionHead">
+            <div class="atlasKicker"><span id="atlasFlag">FEATURED QUESTION</span><button data-action="atlas-locate" title="Zoom to selected question" aria-label="Zoom to selected question"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4M12 19v4M1 12h4m14 0h4"/></svg></button></div>
+            <h2 id="atlasTitle">Choose a point on the map</h2>
+            <div class="questionActions"><div id="atlasMeta"></div>
+              <a class="hidden" id="atlasOpen" href="#topics">Read thread <svg><use href="#i-right"/></svg></a></div>
+            </div>
+            <div id="connections" class="hidden">
+              <div class="connectionHeader">
+                <div><strong><svg><use href="#i-repo"/></svg>In your code</strong><span id="connectionStats"></span></div>
+                <button data-action="expand-code" id="expandCode" aria-expanded="false" aria-controls="sourceRows">Expand</button>
+              </div>
+              <label id="jumpRepo" class="hidden">Jump to repository
+                <select aria-label="Jump to a repository matching this question" data-input="atlas-proof"></select>
+              </label>
+              <div id="connectionList" tabindex="0" aria-label="Matching code and explanations">
+                <div id="sourceRows">
+                  <div id="codeMatch" class="hidden">
+                    <button id="focusSource" data-action="atlas-source">
+                      <svg><use href="#i-repo"/></svg><span><b id="sourceName"></b><code id="sourcePath"></code></span>
+                      <span id="focusAction">Filter</span>
+                    </button>
+                    <div id="atlasLinks"></div>
+                    <div id="proofNav"><strong>Why this matched <small id="proofLevel"></small></strong>
+                      <div id="proofSteps"><button data-action="proof-prev" aria-label="Previous source">‹</button><span id="proofPlace"></span><button data-action="proof-next" aria-label="Next source">›</button></div>
+                    </div>
+                    <p id="atlasWhy"></p>
+                    <div id="signal" class="hidden"><span id="proofTerms"></span><svg viewBox="0 0 38 16"><path d="M1 8h35m-5-5 5 5-5 5"/><circle cx="12" cy="8" r="3.5"/></svg><span id="proofTag"></span></div>
+                    <div id="revision" class="hidden"><a target="_blank" rel="noreferrer" id="revisionLink"></a><time id="commitDay"></time><span id="delta" title="Lines added and deleted across this commit"><b></b> <b></b></span><button id="onlyChange" data-action="atlas-only"></button></div>
+                    <button id="fileFromPin" class="hidden" data-action="file-from-pin">See posts for this file →</button>
+                  </div>
+                  <div id="atlasSources" class="hidden">
+                    <div id="sourceCount"></div>
+                    <div id="moreSources"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="atlasTabs">
+            <button class="picked" id="resultTab" data-action="atlas-list">Highlights</button>
+            <button id="nearTab" data-action="atlas-near">Nearby</button>
+          </div>
+          <div id="topicChoices"></div>
+        </section>
+      </div>
+    </section>
+
+    <div role="status" id="toast" class="hidden"></div>
+    <noscript>This reader requires WebAssembly and its browser bindings.</noscript>
+  </body>
+</html>

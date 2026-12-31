@@ -1,0 +1,6 @@
+mcp==1.30.0
+lxml==6.2.1
+cachetools==8.0.5
+markdownify==1.2.4
+httpx==0.29.0
+cryptography==51.0.1

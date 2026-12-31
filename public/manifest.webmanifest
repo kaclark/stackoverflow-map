@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Stack Overflow Archive",
+  "short_name": "SO Archive",
+  "description": "Browse and save questions and answers from the July 2026 Stack Overflow archive.",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#f57822",
+  "background_color": "#ffffff",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
