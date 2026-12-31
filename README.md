@@ -1,10 +1,16 @@
 # Stack Overflow Archive
 
-A read-only Discourse-style reader for `stackoverflow.com_en_all_2026-07.zim`. The frontend is published at [localhost on port 6677](http://localhost:6677/).
+Explore 24 million Stack Overflow questions in a read-only, Discourse-style reader. Topic Atlas maps related questions and shows how they connect to files and commits in your GitHub projects.
+
+[Open Topic Atlas](https://stackoverflow.piprocess.org/refresh#atlas) · [Run locally](#run) · [Files and posts](#files-and-posts) · [Commit feed](#commit-feed) · [Mobile](#on-mobile)
+
+![Topic Atlas with the Python yield question selected, its matching line in reader.py, and a timeline of commits](docs/screenshots/atlas.png)
+
+*The screenshots use real archive questions and sample repositories. Here, a `yield` on line 38 of `reader.py` explains why the Atlas recommends [this Python question](https://stackoverflow.com/questions/231767).*
 
 ## Run
 
-Keep the ZIM beside `compose.yml` and use Docker Compose v2.20.2 or newer.
+Keep `stackoverflow.com_en_all_2026-07.zim` beside `compose.yml` and use Docker Compose v2.20.2 or newer. The reader runs at [localhost on port 6677](http://localhost:6677/).
 
 ```sh
 docker compose up -d --build --wait
@@ -40,6 +46,8 @@ Every match has a **Why this matched** section. Choose a file and line to open G
 
 Open [Files & posts](https://stackoverflow.piprocess.org/refresh#atlas/files) while signed in. Select a repository or search by name or path. The list shows files with at least one suggestion, ordered by distinct question count. A path belongs to its repository, so similarly named files stay separate. Choose a file to see the suggested posts and the reason for each connection. Each GitHub link targets the line at the saved revision. **Also matched** lists other files in this repository tied to the same post.
 
+![Files and posts with reader.py selected, two suggested Python questions, and their locations on the map](docs/screenshots/files.png)
+
 - **Code pattern** means a scanner rule recognized a construct associated with that question. Follow the line to check how the project uses it.
 - **Shared wording** identifies terms present in this file and the public title. The reference may be incidental.
 - **Tag only** identifies general reading associated with the language or technology. It provides no evidence of a specific issue.
@@ -53,6 +61,8 @@ For an existing linked account, `docker compose exec -T mcp python backfill_file
 ### Commit feed
 
 Open the [commit feed](https://stackoverflow.piprocess.org/refresh#feed) to browse questions suggested by changed lines. **My commits** uses GitHub's author identity and is selected when personal matches exist. **All contributors** includes teammates and commits without a linked author. Choose a repository to narrow the list. **Map this feed** opens the atlas with the current author and repository filters. **Show on map** focuses one question. The feed shows each question once, using the newest matching commit within your filters. Select a short revision to see the whole change, or a file reference to see the exact line.
+
+![Commit feed with Python and React recommendations, explanations, and links to the changed lines](docs/screenshots/feed.png)
 
 Each authenticated scan checks up to three recent commits on the default branch, including up to 16 eligible changed files per commit with a GitHub patch of at most 120,000 characters. The scanner uses added lines, ignores deletions and unavailable patches, and excludes matches based solely on a file extension. It keeps up to two suggestions per commit. These are reading suggestions based on title terms and technology tags. A match does not establish a defect.
 
@@ -70,6 +80,8 @@ Use `docker compose run --rm --no-deps indexer python verify.py /atlas` to check
 
 ## Read and install
 
+![All topics sorted by votes with tag filters, accepted answers, view counts, and recent activity](docs/screenshots/topics.png)
+
 - Press `/` to search the full archive. Use **Tags** to browse by tag or enter an exact tag name.
 - The home feed uses the ZIM’s 1,500 highest-voted questions. **Load more** adds another page. Column sorting and **Filters** apply to the loaded rows. Kiwix full-text results initially follow search relevance.
 - Open a topic to view the question, answers and expandable comments. The slider counts the question as post 1. Use **Solution** to jump to an accepted answer.
@@ -77,6 +89,16 @@ Use `docker compose run --rm --no-deps indexer python verify.py /atlas` to check
 - Bookmarks pin the rendered text of a thread. The app shell, recent lists, topics and images are cached in browser storage. Recent responses are limited to 100 and refreshed on app upgrades. A new search or uncached topic needs the local server. Browser storage limits and eviction apply.
 - Bookmarks, theme and the last 100 viewed topics are specific to the current browser and origin. **Clear history** clears the history list. Clearing site data also removes offline content and bookmarks.
 - If a cached reader fails to start after an upgrade, open [the recovery page](https://stackoverflow.piprocess.org/refresh#projects) in the affected browser while online. For a local install use [localhost recovery](http://localhost:6677/refresh). This loads the current release and updates the service worker. It preserves sign-in cookies, bookmarks and pinned topics.
+
+### On mobile
+
+<p align="center">
+  <img width="32%" src="docs/screenshots/mobile-feed.png" alt="Dark mode commit feed showing the Python generator recommendation">
+  <img width="32%" src="docs/screenshots/mobile-atlas.png" alt="Mobile Topic Atlas with the selected question and matching code below the map">
+  <img width="32%" src="docs/screenshots/mobile-thread.png" alt="Mobile thread with highlighted C++ code, a bookmark button, and a post slider">
+</p>
+
+The mobile views show the commit feed, Topic Atlas and [GManNickG’s question about sorted arrays](https://stackoverflow.com/questions/11227809).
 
 ## Implementation
 
